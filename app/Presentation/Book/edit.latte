@@ -1,0 +1,41 @@
+{block content}
+
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow mt-6">
+        <h1>{if $id}{_locale.edit_book}{else}{_locale.add_book}{/if}</h1>
+
+
+           <form n:name="bookForm" enctype="multipart/form-data">
+
+
+                <div>
+                    <label for="title">Title:</label>
+                    <input n:name="title" id="title" type="text" />
+                </div>
+
+                <div>
+                    <label for="price">Price:</label>
+                    <input n:name="price" id="price" type="text" />
+                </div>
+
+                <div>
+                    <label for="authors">Authors:</label>
+                    <select n:name="authors" id="authors" multiple size="5">
+                        {foreach $form['authors']->items as $key => $label}
+                            <option value="{$key}" {if in_array($key, $form['authors']->value)}selected{/if}>{$label}</option>
+                        {/foreach}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="image">Image:</label>
+                    <input n:name="image" id="image" type="file" />
+                </div>
+
+                <div>
+                    <input type="submit" n:name="save" value="Save" />
+                </div>
+
+            </form>
+    </div>
+
+{/block}

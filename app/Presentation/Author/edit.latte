@@ -1,0 +1,29 @@
+{block content}
+
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow mt-6">
+        <h1>{if $id}{_locale.edit_author}{else}{_locale.add_author}{/if}</h1>
+
+
+        {form authorForm}
+            <div class="mb-4">
+                {label first_name class => 'block text-gray-700' /}
+                {input first_name class => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1'}
+                {if $form['first_name']->getErrors()}
+                        <div class="text-danger">
+                            {foreach $form['first_name']->getErrors() as $error}
+                                <div>{$error}</div>
+                            {/foreach}
+                        </div>
+                    {/if}
+            </div>
+
+            <div class="mb-4">
+                {label last_name class => 'block text-gray-700' /}
+                {input last_name class => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full mt-1'}
+            </div>
+
+            <button n:attr="class => 'btn btn-primary'">{_locale.save}</button>
+        {/form}
+    </div>
+
+{/block}

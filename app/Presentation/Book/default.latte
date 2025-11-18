@@ -1,0 +1,65 @@
+{block content}
+
+    <div class="max-w-3xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-6">
+
+        <h1>{_locale.books}</h1>
+
+        <div class="mb-6 flex flex-col md:flex-row gap-4">
+            <a n:href="edit"
+                    class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 transition ease-in-out duration-150"
+            >{_locale.add_book}</a>
+        </div>
+
+        {include '../components/flashMessages.latte'}
+
+        <div class="mb-6">
+            <form method="get" action="{link this}">
+                <input type="text" name="author" value="{$searchAuthor}" placeholder="Search by author"
+                       class="px-4 py-2 border rounded w-full md:w-1/2" />
+                <button type="submit"
+                        class="ml-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-500">
+                    {_locale.search}
+                </button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>{_locale.boot_title}</th>
+                <th>{_locale.author}</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {foreach $books as $book}
+                <tr>
+                    <td>{$book->id}</td>
+                    <td>{$book->title}</td>
+                    <td><td>{$book->authors}</td></td>
+                    <td>
+                        <a n:href="edit id => $book->id">Edit</a>
+                    </td>
+                    <td>
+                        <a n:href="delete! id => $book->id"
+                                onclick="return confirm('Delete book?');">Delete</a>
+                    </td>
+                </tr>
+            {/foreach}
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            {if $paginator->getPage() > 1}
+                <a href="{plink this, page => $paginator->getPage() - 1, author => $searchAuthor}">← {_locale.prev}</a>
+            {/if}
+
+            {_locale.page} {$paginator->getPage()} из {$paginator->getPageCount()}
+
+            {if $paginator->getPage() < $paginator->getPageCount()}
+                <a href="{plink this, page => $paginator->getPage() + 1, author => $searchAuthor}">{_locale.next} →</a>
+            {/if}
+        </div>
+    </div>
+{/block}

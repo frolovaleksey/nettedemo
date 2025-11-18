@@ -1,0 +1,13 @@
+extensions:
+    translation: Contributte\Translation\DI\TranslationExtension
+
+translation:
+    locales:
+        whitelist: [en, cs, sk, pl] # supported locales
+        default: en # default locale
+        # fallback: [en] # fallback locale
+    dirs: # directories containing locale files
+        - %appDir%/lang
+    returnOriginalMessage: false
+    localeResolvers:
+        - Contributte\Translation\LocalesResolvers\Router

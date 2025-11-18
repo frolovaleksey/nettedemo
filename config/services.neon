@@ -1,0 +1,13 @@
+services:
+	- App\Core\RouterFactory::createRouter
+	- App\Model\Author\AuthorRepository
+	- App\Form\Author\AuthorFormFactory
+	- App\Model\UserManager
+
+search:
+	-	in: %appDir%
+		classes:
+			- *Facade
+			- *Factory
+			- *Repository
+			- *Service
